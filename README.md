@@ -10,6 +10,17 @@ Proyecto académico desarrollado para CERTUS.
 
 ---
 
+## 👨‍🎓 Integrantes
+
+Ordenados por apellido paterno:
+
+1. Abarca Chiara, Jhamil Anderson
+2. Bocanegra, Jonathan Ismael
+3. Marcos Villar, Fiorella Briggithe
+4. Olazabal Monroy, Rodrigo Alonso
+
+---
+
 ## 📌 Descripción
 
 Punto y Coma es un restaurante de comida rápida que vende 100% online, con cocinas de delivery (*dark kitchens*) en **Arequipa, Lima y Trujillo**.
@@ -60,7 +71,7 @@ Salchipapas · Pizzas · Kebabs · Hamburguesas · Alitas y broaster · Sándwic
 | Versión | Fecha | Cambios |
 |---|---|---|
 | v0.1 | 14/12/2026 | Página de inicio preliminar: estructura, colores y tipografía (sin imágenes). |
-| v0.2 | 14/12/2026 | Enlaces a Instagram y Facebook en el pie de página. |
+| v0.2 | 14/12/2026 | Enlaces a Instagram y Facebook en el pie de página. Integrantes del equipo en el README y en el pie de página. |
 
 ## 🚧 Próximos pasos
 
