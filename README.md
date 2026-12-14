@@ -4,7 +4,7 @@
 
 Proyecto académico desarrollado para CERTUS.
 
-🔗 **Ver la web:** https://chic-lamington-a78abd.netlify.app
+🔗 **Ver la web:** https://puntoycomaperu.netlify.app
 
 ---
 
