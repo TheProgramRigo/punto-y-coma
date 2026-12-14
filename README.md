@@ -5,6 +5,7 @@
 Proyecto académico desarrollado para CERTUS.
 
 🔗 **Ver la web:** https://puntoycomaperu.netlify.app
+🧪 **Versión de comparación en Wix:** https://rigomctavish.wixsite.com/punto-y-coma
 📸 **Instagram:** https://www.instagram.com/puntoycoma998/
 👍 **Facebook:** https://www.facebook.com/profile.php?id=61597619939044
 
@@ -72,6 +73,7 @@ Salchipapas · Pizzas · Kebabs · Hamburguesas · Alitas y broaster · Sándwic
 |---|---|---|
 | v0.1 | 14/12/2026 | Página de inicio preliminar: estructura, colores y tipografía (sin imágenes). |
 | v0.2 | 14/12/2026 | Enlaces a Instagram y Facebook en el pie de página. Integrantes del equipo en el README y en el pie de página. |
+| v0.3 | 14/12/2026 | Versión de comparación creada con el editor de Wix, para evaluar desarrollo propio frente a una herramienta para crear sitios. |
 
 ## 🚧 Próximos pasos
 
