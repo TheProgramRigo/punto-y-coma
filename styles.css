@@ -1,0 +1,622 @@
+/* =========================================================
+   PUNTO Y COMA - Estilos generales (versión preliminar)
+   ========================================================= */
+
+/* ---------- 1. Colores y medidas de la marca ---------- */
+:root {
+  --rojo: #D62828;
+  --rojo-oscuro: #B01E1E;
+  --amarillo: #FFC300;
+  --naranja: #F77F00;
+  --vino: #3D0C11;
+  --crema: #FFF8E7;
+  --crema-oscuro: #F3E6C8;
+  --blanco: #FFFFFF;
+
+  --fuente-titulos: 'Archivo Black', sans-serif;
+  --fuente-texto: 'Inter', sans-serif;
+
+  --radio: 16px;
+  --radio-pildora: 999px;
+  --ancho-maximo: 1200px;
+}
+
+/* ---------- 2. Base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fuente-texto);
+  background: var(--crema);
+  color: var(--vino);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.contenedor--angosto {
+  max-width: 800px;
+}
+
+/* ---------- 3. Botones ---------- */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: var(--radio-pildora);
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--amarillo {
+  background: var(--amarillo);
+  color: var(--vino);
+}
+
+.btn--rojo {
+  background: var(--rojo);
+  color: var(--blanco);
+}
+
+.btn--rojo:hover {
+  background: var(--rojo-oscuro);
+}
+
+.btn--borde {
+  background: transparent;
+  border-color: var(--vino);
+  color: var(--vino);
+}
+
+.btn--borde-claro {
+  background: transparent;
+  border-color: var(--crema);
+  color: var(--crema);
+}
+
+.btn--chico {
+  padding: 8px 18px;
+  font-size: 14px;
+}
+
+.btn--completo {
+  display: block;
+  width: 100%;
+}
+
+/* ---------- 4. Etiquetas ---------- */
+.etiqueta {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radio-pildora);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.etiqueta--naranja {
+  background: var(--naranja);
+  color: var(--blanco);
+}
+
+.etiqueta--amarillo {
+  background: var(--amarillo);
+  color: var(--vino);
+}
+
+/* ---------- 5. Encabezado ---------- */
+.header {
+  background: var(--vino);
+  color: var(--crema);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.marca {
+  font-family: var(--fuente-titulos);
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.marca__pc {
+  color: var(--amarillo);
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav__link {
+  font-weight: 600;
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+.nav__link:hover,
+.nav__link--activo {
+  opacity: 1;
+  color: var(--amarillo);
+}
+
+.header__acciones {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.selector-ciudad {
+  background: transparent;
+  color: var(--crema);
+  border: 1px solid var(--crema);
+  border-radius: var(--radio-pildora);
+  padding: 6px 12px;
+  font-family: var(--fuente-texto);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.selector-ciudad option {
+  color: var(--vino);
+}
+
+.icono-carrito {
+  font-size: 20px;
+  position: relative;
+}
+
+.icono-carrito__contador {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: var(--amarillo);
+  color: var(--vino);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- 6. Portada (hero) ---------- */
+.hero {
+  background: var(--rojo);
+  color: var(--crema);
+  padding: 72px 0;
+}
+
+.hero__fila {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero__titulo {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.05;
+  margin: 18px 0;
+}
+
+.resaltado {
+  color: var(--amarillo);
+}
+
+.hero__subtitulo {
+  font-size: 18px;
+  max-width: 480px;
+  margin-bottom: 28px;
+}
+
+.hero__botones {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ---------- 7. Espacios reservados para imágenes ---------- */
+.espacio-imagen {
+  background: var(--crema-oscuro);
+  border: 2px dashed var(--vino);
+  border-radius: var(--radio);
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.6;
+  margin-bottom: 14px;
+}
+
+.espacio-imagen--hero {
+  height: 380px;
+  background: transparent;
+  border-color: var(--crema);
+  color: var(--crema);
+}
+
+/* ---------- 8. Secciones ---------- */
+.seccion {
+  padding: 72px 0;
+}
+
+.seccion--roja {
+  background: var(--rojo);
+}
+
+.seccion--amarilla {
+  background: var(--amarillo);
+}
+
+.seccion--clara {
+  background: var(--blanco);
+}
+
+.titulo-seccion {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(30px, 4vw, 48px);
+  text-align: center;
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.titulo-seccion--claro {
+  color: var(--crema);
+}
+
+.texto-centro {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 36px;
+  font-size: 17px;
+}
+
+/* ---------- 9. Categorías ---------- */
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.categoria {
+  background: var(--blanco);
+  border: 2px solid var(--vino);
+  border-radius: var(--radio);
+  padding: 22px 12px;
+  text-align: center;
+  font-weight: 700;
+  transition: background 0.15s, color 0.15s;
+}
+
+.categoria:hover {
+  background: var(--vino);
+  color: var(--amarillo);
+}
+
+/* ---------- 10. Tarjetas de producto ---------- */
+.productos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.producto {
+  background: var(--crema);
+  border-radius: var(--radio);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.producto .etiqueta {
+  align-self: flex-start;
+}
+
+.producto__nombre {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.producto__descripcion {
+  font-size: 14px;
+  opacity: 0.8;
+  flex-grow: 1;
+}
+
+.producto__precios {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 10px;
+}
+
+.precio {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.precio-club {
+  background: var(--amarillo);
+  padding: 3px 10px;
+  border-radius: var(--radio-pildora);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------- 11. Planes (Club) ---------- */
+.planes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 380px));
+  justify-content: center;
+  gap: 24px;
+}
+
+.plan {
+  background: var(--blanco);
+  border: 2px solid var(--vino);
+  border-radius: var(--radio);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.plan--destacado {
+  background: var(--vino);
+  color: var(--crema);
+  border-color: var(--vino);
+}
+
+.plan .etiqueta {
+  align-self: flex-start;
+}
+
+.plan__nombre {
+  font-family: var(--fuente-titulos);
+  font-size: 24px;
+}
+
+.plan__precio {
+  font-family: var(--fuente-titulos);
+  font-size: 40px;
+  color: var(--rojo);
+}
+
+.plan--destacado .plan__precio {
+  color: var(--amarillo);
+}
+
+.plan__precio span {
+  font-family: var(--fuente-texto);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.plan__lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+
+/* ---------- 12. Cómo funciona ---------- */
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.paso {
+  background: var(--vino);
+  color: var(--crema);
+  border-radius: var(--radio);
+  padding: 28px;
+}
+
+.paso__numero {
+  font-family: var(--fuente-titulos);
+  font-size: 36px;
+  color: var(--amarillo);
+}
+
+.paso__titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 26px;
+  margin: 6px 0;
+}
+
+/* ---------- 13. Cobertura ---------- */
+.ciudades {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.ciudad {
+  background: var(--rojo);
+  color: var(--crema);
+  border-radius: var(--radio);
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.ciudad__nombre {
+  font-family: var(--fuente-titulos);
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+/* ---------- 14. Preguntas frecuentes ---------- */
+.pregunta {
+  border: 2px solid var(--vino);
+  border-radius: var(--radio);
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  background: var(--crema);
+}
+
+.pregunta summary {
+  font-weight: 700;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.pregunta p {
+  margin-top: 10px;
+}
+
+/* ---------- 15. Pie de página ---------- */
+.footer {
+  background: var(--vino);
+  color: var(--crema);
+  padding: 48px 0 20px;
+}
+
+.footer__fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.marca--footer {
+  margin-bottom: 8px;
+}
+
+.footer__texto {
+  opacity: 0.8;
+  max-width: 320px;
+}
+
+.footer__enlaces {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer__enlaces a:hover {
+  color: var(--amarillo);
+}
+
+.footer__reclamaciones {
+  font-weight: 700;
+  color: var(--amarillo);
+}
+
+.footer__copy {
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 36px;
+}
+
+/* ---------- 16. Botón flotante de chat ---------- */
+.chat-flotante {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: var(--rojo);
+  color: var(--blanco);
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(61, 12, 17, 0.35);
+  z-index: 200;
+}
+
+.chat-flotante:hover {
+  background: var(--rojo-oscuro);
+}
+
+/* ---------- 17. Adaptación a tablet y celular ---------- */
+@media (max-width: 900px) {
+  .hero__fila {
+    grid-template-columns: 1fr;
+  }
+
+  .espacio-imagen--hero {
+    height: 220px;
+  }
+
+  .categorias {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .productos,
+  .pasos,
+  .ciudades {
+    grid-template-columns: 1fr;
+  }
+
+  .planes {
+    grid-template-columns: 1fr;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .categorias {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .header__acciones {
+    width: 100%;
+    justify-content: space-between;
+  }
+}

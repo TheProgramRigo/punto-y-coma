@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Punto y Coma | Comida rápida con delivery en 25 minutos</title>
+  <meta name="description" content="Salchipapas, pizzas, kebabs y más. Delivery en máximo 25 minutos en Arequipa, Lima y Trujillo.">
+
+  <!-- Fuentes: Archivo Black (títulos) e Inter (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- ========== ENCABEZADO ========== -->
+  <header class="header">
+    <div class="contenedor header__fila">
+      <a href="index.html" class="marca">PUNTO Y COMA</a>
+
+      <nav class="nav">
+        <a href="index.html" class="nav__link nav__link--activo">Inicio</a>
+        <a href="#menu" class="nav__link">Menú</a>
+        <a href="#club" class="nav__link">Club</a>
+        <a href="#cobertura" class="nav__link">Cobertura</a>
+        <a href="#ayuda" class="nav__link">Ayuda</a>
+      </nav>
+
+      <div class="header__acciones">
+        <select class="selector-ciudad" aria-label="Elige tu ciudad">
+          <option>Arequipa</option>
+          <option>Lima</option>
+          <option>Trujillo</option>
+        </select>
+        <a href="#" class="icono-carrito" aria-label="Carrito">
+          🛒 <span class="icono-carrito__contador">0</span>
+        </a>
+        <a href="#" class="btn btn--amarillo btn--chico">Ingresar</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== PORTADA (HERO) ========== -->
+    <section class="hero">
+      <div class="contenedor hero__fila">
+        <div class="hero__texto">
+          <span class="etiqueta etiqueta--naranja">Delivery en máximo 25 min</span>
+          <h1 class="hero__titulo">TU ANTOJO<br>LLEGA <span class="resaltado">RÁPIDO</span><br>Y CALIENTE.</h1>
+          <p class="hero__subtitulo">Salchipapas, pizzas, kebabs y mucho más. Con el Club Punto y Coma, el delivery es gratis.</p>
+          <div class="hero__botones">
+            <a href="#menu" class="btn btn--amarillo">Ver menú</a>
+            <a href="#club" class="btn btn--borde-claro">Unirme al Club</a>
+          </div>
+        </div>
+        <div class="espacio-imagen espacio-imagen--hero">Imagen principal</div>
+      </div>
+    </section>
+
+    <!-- ========== CATEGORÍAS ========== -->
+    <section class="seccion" id="menu">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">¿QUÉ SE TE ANTOJA?</h2>
+        <div class="categorias">
+          <a href="#" class="categoria">Salchipapas</a>
+          <a href="#" class="categoria">Pizzas</a>
+          <a href="#" class="categoria">Kebabs</a>
+          <a href="#" class="categoria">Hamburguesas</a>
+          <a href="#" class="categoria">Alitas y broaster</a>
+          <a href="#" class="categoria">Sándwiches</a>
+          <a href="#" class="categoria">Combos</a>
+          <a href="#" class="categoria">Extras y salsas</a>
+          <a href="#" class="categoria">Bebidas</a>
+          <a href="#" class="categoria">Postres</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROMOCIONES ========== -->
+    <section class="seccion seccion--roja">
+      <div class="contenedor">
+        <h2 class="titulo-seccion titulo-seccion--claro">PROMOS DE HOY</h2>
+        <div class="productos">
+
+          <article class="producto">
+            <div class="espacio-imagen">Imagen</div>
+            <span class="etiqueta etiqueta--naranja">Más pedido</span>
+            <h3 class="producto__nombre">Combo Salchipapa + gaseosa</h3>
+            <p class="producto__descripcion">Salchipapa clásica con cremas y gaseosa personal.</p>
+            <div class="producto__precios">
+              <span class="precio">S/ 15.90</span>
+              <span class="precio-club">Club S/ 13.90</span>
+            </div>
+            <a href="#" class="btn btn--rojo btn--completo">Agregar</a>
+          </article>
+
+          <article class="producto">
+            <div class="espacio-imagen">Imagen</div>
+            <span class="etiqueta etiqueta--amarillo">Para compartir</span>
+            <h3 class="producto__nombre">Pizza familiar</h3>
+            <p class="producto__descripcion">Pizza americana de 8 tajadas.</p>
+            <div class="producto__precios">
+              <span class="precio">S/ 39.90</span>
+              <span class="precio-club">Club S/ 34.90</span>
+            </div>
+            <a href="#" class="btn btn--rojo btn--completo">Agregar</a>
+          </article>
+
+          <article class="producto">
+            <div class="espacio-imagen">Imagen</div>
+            <span class="etiqueta etiqueta--naranja">Nuevo</span>
+            <h3 class="producto__nombre">Kebab mixto</h3>
+            <p class="producto__descripcion">Pollo y carne con vegetales y salsa de la casa.</p>
+            <div class="producto__precios">
+              <span class="precio">S/ 18.90</span>
+              <span class="precio-club">Club S/ 16.90</span>
+            </div>
+            <a href="#" class="btn btn--rojo btn--completo">Agregar</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CLUB PUNTO Y COMA ========== -->
+    <section class="seccion" id="club">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">ÚNETE AL CLUB</h2>
+        <p class="texto-centro">Regístrate gratis o suscríbete y ahorra en cada pedido.</p>
+
+        <div class="planes">
+          <div class="plan">
+            <h3 class="plan__nombre">Registrado</h3>
+            <p class="plan__precio">Gratis</p>
+            <ul class="plan__lista">
+              <li>✔ Compra online</li>
+              <li>✔ Promociones generales</li>
+              <li>✔ Historial de pedidos</li>
+              <li>✖ Delivery con costo</li>
+            </ul>
+            <a href="#" class="btn btn--borde btn--completo">Crear cuenta</a>
+          </div>
+
+          <div class="plan plan--destacado">
+            <span class="etiqueta etiqueta--amarillo">Recomendado</span>
+            <h3 class="plan__nombre">Club Punto y Coma</h3>
+            <p class="plan__precio">S/ 8.99 <span>/ mes</span></p>
+            <ul class="plan__lista">
+              <li>✔ Delivery gratis</li>
+              <li>✔ Precios exclusivos Club</li>
+              <li>✔ Promociones especiales</li>
+              <li>✔ Cancela cuando quieras</li>
+            </ul>
+            <a href="#" class="btn btn--amarillo btn--completo">Suscribirme</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CÓMO FUNCIONA ========== -->
+    <section class="seccion seccion--amarilla">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">ASÍ DE FÁCIL</h2>
+        <div class="pasos">
+          <div class="paso">
+            <span class="paso__numero">01</span>
+            <h3 class="paso__titulo">Elige</h3>
+            <p>Arma tu pedido desde el menú.</p>
+          </div>
+          <div class="paso">
+            <span class="paso__numero">02</span>
+            <h3 class="paso__titulo">Paga</h3>
+            <p>Online, rápido y seguro.</p>
+          </div>
+          <div class="paso">
+            <span class="paso__numero">03</span>
+            <h3 class="paso__titulo">Recibe</h3>
+            <p>En máximo 25 minutos en tu puerta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== COBERTURA ========== -->
+    <section class="seccion" id="cobertura">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">DÓNDE ESTAMOS</h2>
+        <p class="texto-centro">Entrega en máximo 25 minutos dentro de la zona de cobertura de cada cocina.</p>
+        <div class="ciudades">
+          <div class="ciudad">
+            <h3 class="ciudad__nombre">AREQUIPA</h3>
+            <p>Distritos por definir</p>
+          </div>
+          <div class="ciudad">
+            <h3 class="ciudad__nombre">LIMA</h3>
+            <p>Distritos por definir</p>
+          </div>
+          <div class="ciudad">
+            <h3 class="ciudad__nombre">TRUJILLO</h3>
+            <p>Distritos por definir</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== AYUDA / PREGUNTAS FRECUENTES ========== -->
+    <section class="seccion seccion--clara" id="ayuda">
+      <div class="contenedor contenedor--angosto">
+        <h2 class="titulo-seccion">PREGUNTAS FRECUENTES</h2>
+
+        <details class="pregunta">
+          <summary>¿Necesito registrarme para pedir?</summary>
+          <p>Sí. El registro es gratis y te permite comprar y ver tu historial de pedidos.</p>
+        </details>
+        <details class="pregunta">
+          <summary>¿Qué incluye el Club Punto y Coma?</summary>
+          <p>Delivery gratis, precios exclusivos y promociones especiales por S/ 8.99 al mes.</p>
+        </details>
+        <details class="pregunta">
+          <summary>¿Puedo cancelar mi suscripción?</summary>
+          <p>Sí, en cualquier momento desde Mi cuenta. No hay permanencia mínima.</p>
+        </details>
+        <details class="pregunta">
+          <summary>¿Cuánto demora mi pedido?</summary>
+          <p>Máximo 25 minutos dentro de la zona de cobertura de tu ciudad.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== PIE DE PÁGINA ========== -->
+  <footer class="footer">
+    <div class="contenedor footer__fila">
+      <div>
+        <p class="marca marca--footer">PUNTO Y COMA</p>
+        <p class="footer__texto">Comida rápida con delivery en Arequipa, Lima y Trujillo.</p>
+      </div>
+      <div class="footer__enlaces">
+        <a href="#" class="footer__reclamaciones">📕 Libro de Reclamaciones</a>
+        <a href="#">Términos y condiciones</a>
+        <a href="#">Política de privacidad</a>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 Punto y Coma. Proyecto académico.</p>
+  </footer>
+
+  <!-- ========== BOTÓN FLOTANTE DE CHAT ========== -->
+  <button class="chat-flotante" aria-label="Abrir chat de soporte">💬</button>
+
+</body>
+</html>

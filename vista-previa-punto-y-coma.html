@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Punto y Coma | Comida rápida con delivery en 25 minutos</title>
+  <meta name="description" content="Salchipapas, pizzas, kebabs y más. Delivery en máximo 25 minutos en Arequipa, Lima y Trujillo.">
+
+  <!-- Fuentes: Archivo Black (títulos) e Inter (textos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>/* =========================================================
+   PUNTO Y COMA - Estilos generales (versión preliminar)
+   ========================================================= */
+
+/* ---------- 1. Colores y medidas de la marca ---------- */
+:root {
+  --rojo: #D62828;
+  --rojo-oscuro: #B01E1E;
+  --amarillo: #FFC300;
+  --naranja: #F77F00;
+  --vino: #3D0C11;
+  --crema: #FFF8E7;
+  --crema-oscuro: #F3E6C8;
+  --blanco: #FFFFFF;
+
+  --fuente-titulos: 'Archivo Black', sans-serif;
+  --fuente-texto: 'Inter', sans-serif;
+
+  --radio: 16px;
+  --radio-pildora: 999px;
+  --ancho-maximo: 1200px;
+}
+
+/* ---------- 2. Base ---------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--fuente-texto);
+  background: var(--crema);
+  color: var(--vino);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.contenedor {
+  width: 100%;
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.contenedor--angosto {
+  max-width: 800px;
+}
+
+/* ---------- 3. Botones ---------- */
+.btn {
+  display: inline-block;
+  padding: 14px 28px;
+  border-radius: var(--radio-pildora);
+  font-weight: 700;
+  font-size: 15px;
+  text-align: center;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn--amarillo {
+  background: var(--amarillo);
+  color: var(--vino);
+}
+
+.btn--rojo {
+  background: var(--rojo);
+  color: var(--blanco);
+}
+
+.btn--rojo:hover {
+  background: var(--rojo-oscuro);
+}
+
+.btn--borde {
+  background: transparent;
+  border-color: var(--vino);
+  color: var(--vino);
+}
+
+.btn--borde-claro {
+  background: transparent;
+  border-color: var(--crema);
+  color: var(--crema);
+}
+
+.btn--chico {
+  padding: 8px 18px;
+  font-size: 14px;
+}
+
+.btn--completo {
+  display: block;
+  width: 100%;
+}
+
+/* ---------- 4. Etiquetas ---------- */
+.etiqueta {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radio-pildora);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.etiqueta--naranja {
+  background: var(--naranja);
+  color: var(--blanco);
+}
+
+.etiqueta--amarillo {
+  background: var(--amarillo);
+  color: var(--vino);
+}
+
+/* ---------- 5. Encabezado ---------- */
+.header {
+  background: var(--vino);
+  color: var(--crema);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header__fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.marca {
+  font-family: var(--fuente-titulos);
+  font-size: 22px;
+  letter-spacing: 1px;
+}
+
+.marca__pc {
+  color: var(--amarillo);
+}
+
+.nav {
+  display: flex;
+  gap: 24px;
+}
+
+.nav__link {
+  font-weight: 600;
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+.nav__link:hover,
+.nav__link--activo {
+  opacity: 1;
+  color: var(--amarillo);
+}
+
+.header__acciones {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.selector-ciudad {
+  background: transparent;
+  color: var(--crema);
+  border: 1px solid var(--crema);
+  border-radius: var(--radio-pildora);
+  padding: 6px 12px;
+  font-family: var(--fuente-texto);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.selector-ciudad option {
+  color: var(--vino);
+}
+
+.icono-carrito {
+  font-size: 20px;
+  position: relative;
+}
+
+.icono-carrito__contador {
+  position: absolute;
+  top: -6px;
+  right: -10px;
+  background: var(--amarillo);
+  color: var(--vino);
+  font-size: 11px;
+  font-weight: 700;
+  border-radius: 50%;
+  width: 18px;
+  height: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- 6. Portada (hero) ---------- */
+.hero {
+  background: var(--rojo);
+  color: var(--crema);
+  padding: 72px 0;
+}
+
+.hero__fila {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.hero__titulo {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(40px, 6vw, 72px);
+  line-height: 1.05;
+  margin: 18px 0;
+}
+
+.resaltado {
+  color: var(--amarillo);
+}
+
+.hero__subtitulo {
+  font-size: 18px;
+  max-width: 480px;
+  margin-bottom: 28px;
+}
+
+.hero__botones {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* ---------- 7. Espacios reservados para imágenes ---------- */
+.espacio-imagen {
+  background: var(--crema-oscuro);
+  border: 2px dashed var(--vino);
+  border-radius: var(--radio);
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.6;
+  margin-bottom: 14px;
+}
+
+.espacio-imagen--hero {
+  height: 380px;
+  background: transparent;
+  border-color: var(--crema);
+  color: var(--crema);
+}
+
+/* ---------- 8. Secciones ---------- */
+.seccion {
+  padding: 72px 0;
+}
+
+.seccion--roja {
+  background: var(--rojo);
+}
+
+.seccion--amarilla {
+  background: var(--amarillo);
+}
+
+.seccion--clara {
+  background: var(--blanco);
+}
+
+.titulo-seccion {
+  font-family: var(--fuente-titulos);
+  font-size: clamp(30px, 4vw, 48px);
+  text-align: center;
+  margin-bottom: 16px;
+  line-height: 1.1;
+}
+
+.titulo-seccion--claro {
+  color: var(--crema);
+}
+
+.texto-centro {
+  text-align: center;
+  max-width: 600px;
+  margin: 0 auto 36px;
+  font-size: 17px;
+}
+
+/* ---------- 9. Categorías ---------- */
+.categorias {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.categoria {
+  background: var(--blanco);
+  border: 2px solid var(--vino);
+  border-radius: var(--radio);
+  padding: 22px 12px;
+  text-align: center;
+  font-weight: 700;
+  transition: background 0.15s, color 0.15s;
+}
+
+.categoria:hover {
+  background: var(--vino);
+  color: var(--amarillo);
+}
+
+/* ---------- 10. Tarjetas de producto ---------- */
+.productos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.producto {
+  background: var(--crema);
+  border-radius: var(--radio);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.producto .etiqueta {
+  align-self: flex-start;
+}
+
+.producto__nombre {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.producto__descripcion {
+  font-size: 14px;
+  opacity: 0.8;
+  flex-grow: 1;
+}
+
+.producto__precios {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 10px;
+}
+
+.precio {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.precio-club {
+  background: var(--amarillo);
+  padding: 3px 10px;
+  border-radius: var(--radio-pildora);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ---------- 11. Planes (Club) ---------- */
+.planes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 380px));
+  justify-content: center;
+  gap: 24px;
+}
+
+.plan {
+  background: var(--blanco);
+  border: 2px solid var(--vino);
+  border-radius: var(--radio);
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.plan--destacado {
+  background: var(--vino);
+  color: var(--crema);
+  border-color: var(--vino);
+}
+
+.plan .etiqueta {
+  align-self: flex-start;
+}
+
+.plan__nombre {
+  font-family: var(--fuente-titulos);
+  font-size: 24px;
+}
+
+.plan__precio {
+  font-family: var(--fuente-titulos);
+  font-size: 40px;
+  color: var(--rojo);
+}
+
+.plan--destacado .plan__precio {
+  color: var(--amarillo);
+}
+
+.plan__precio span {
+  font-family: var(--fuente-texto);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.plan__lista {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-grow: 1;
+}
+
+/* ---------- 12. Cómo funciona ---------- */
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 32px;
+}
+
+.paso {
+  background: var(--vino);
+  color: var(--crema);
+  border-radius: var(--radio);
+  padding: 28px;
+}
+
+.paso__numero {
+  font-family: var(--fuente-titulos);
+  font-size: 36px;
+  color: var(--amarillo);
+}
+
+.paso__titulo {
+  font-family: var(--fuente-titulos);
+  font-size: 26px;
+  margin: 6px 0;
+}
+
+/* ---------- 13. Cobertura ---------- */
+.ciudades {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.ciudad {
+  background: var(--rojo);
+  color: var(--crema);
+  border-radius: var(--radio);
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.ciudad__nombre {
+  font-family: var(--fuente-titulos);
+  font-size: 28px;
+  margin-bottom: 6px;
+}
+
+/* ---------- 14. Preguntas frecuentes ---------- */
+.pregunta {
+  border: 2px solid var(--vino);
+  border-radius: var(--radio);
+  padding: 18px 22px;
+  margin-bottom: 14px;
+  background: var(--crema);
+}
+
+.pregunta summary {
+  font-weight: 700;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+.pregunta p {
+  margin-top: 10px;
+}
+
+/* ---------- 15. Pie de página ---------- */
+.footer {
+  background: var(--vino);
+  color: var(--crema);
+  padding: 48px 0 20px;
+}
+
+.footer__fila {
+  display: flex;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.marca--footer {
+  margin-bottom: 8px;
+}
+
+.footer__texto {
+  opacity: 0.8;
+  max-width: 320px;
+}
+
+.footer__enlaces {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer__enlaces a:hover {
+  color: var(--amarillo);
+}
+
+.footer__reclamaciones {
+  font-weight: 700;
+  color: var(--amarillo);
+}
+
+.footer__copy {
+  text-align: center;
+  font-size: 13px;
+  opacity: 0.6;
+  margin-top: 36px;
+}
+
+/* ---------- 16. Botón flotante de chat ---------- */
+.chat-flotante {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: var(--rojo);
+  color: var(--blanco);
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(61, 12, 17, 0.35);
+  z-index: 200;
+}
+
+.chat-flotante:hover {
+  background: var(--rojo-oscuro);
+}
+
+/* ---------- 17. Adaptación a tablet y celular ---------- */
+@media (max-width: 900px) {
+  .hero__fila {
+    grid-template-columns: 1fr;
+  }
+
+  .espacio-imagen--hero {
+    height: 220px;
+  }
+
+  .categorias {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .productos,
+  .pasos,
+  .ciudades {
+    grid-template-columns: 1fr;
+  }
+
+  .planes {
+    grid-template-columns: 1fr;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    overflow-x: auto;
+  }
+}
+
+@media (max-width: 520px) {
+  .categorias {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .header__acciones {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+</style>
+</head>
+<body>
+
+  <!-- ========== ENCABEZADO ========== -->
+  <header class="header">
+    <div class="contenedor header__fila">
+      <a href="index.html" class="marca">PUNTO Y COMA</a>
+
+      <nav class="nav">
+        <a href="index.html" class="nav__link nav__link--activo">Inicio</a>
+        <a href="#menu" class="nav__link">Menú</a>
+        <a href="#club" class="nav__link">Club</a>
+        <a href="#cobertura" class="nav__link">Cobertura</a>
+        <a href="#ayuda" class="nav__link">Ayuda</a>
+      </nav>
+
+      <div class="header__acciones">
+        <select class="selector-ciudad" aria-label="Elige tu ciudad">
+          <option>Arequipa</option>
+          <option>Lima</option>
+          <option>Trujillo</option>
+        </select>
+        <a href="#" class="icono-carrito" aria-label="Carrito">
+          🛒 <span class="icono-carrito__contador">0</span>
+        </a>
+        <a href="#" class="btn btn--amarillo btn--chico">Ingresar</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========== PORTADA (HERO) ========== -->
+    <section class="hero">
+      <div class="contenedor hero__fila">
+        <div class="hero__texto">
+          <span class="etiqueta etiqueta--naranja">Delivery en máximo 25 min</span>
+          <h1 class="hero__titulo">TU ANTOJO<br>LLEGA <span class="resaltado">RÁPIDO</span><br>Y CALIENTE.</h1>
+          <p class="hero__subtitulo">Salchipapas, pizzas, kebabs y mucho más. Con el Club Punto y Coma, el delivery es gratis.</p>
+          <div class="hero__botones">
+            <a href="#menu" class="btn btn--amarillo">Ver menú</a>
+            <a href="#club" class="btn btn--borde-claro">Unirme al Club</a>
+          </div>
+        </div>
+        <div class="espacio-imagen espacio-imagen--hero">Imagen principal</div>
+      </div>
+    </section>
+
+    <!-- ========== CATEGORÍAS ========== -->
+    <section class="seccion" id="menu">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">¿QUÉ SE TE ANTOJA?</h2>
+        <div class="categorias">
+          <a href="#" class="categoria">Salchipapas</a>
+          <a href="#" class="categoria">Pizzas</a>
+          <a href="#" class="categoria">Kebabs</a>
+          <a href="#" class="categoria">Hamburguesas</a>
+          <a href="#" class="categoria">Alitas y broaster</a>
+          <a href="#" class="categoria">Sándwiches</a>
+          <a href="#" class="categoria">Combos</a>
+          <a href="#" class="categoria">Extras y salsas</a>
+          <a href="#" class="categoria">Bebidas</a>
+          <a href="#" class="categoria">Postres</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== PROMOCIONES ========== -->
+    <section class="seccion seccion--roja">
+      <div class="contenedor">
+        <h2 class="titulo-seccion titulo-seccion--claro">PROMOS DE HOY</h2>
+        <div class="productos">
+
+          <article class="producto">
+            <div class="espacio-imagen">Imagen</div>
+            <span class="etiqueta etiqueta--naranja">Más pedido</span>
+            <h3 class="producto__nombre">Combo Salchipapa + gaseosa</h3>
+            <p class="producto__descripcion">Salchipapa clásica con cremas y gaseosa personal.</p>
+            <div class="producto__precios">
+              <span class="precio">S/ 15.90</span>
+              <span class="precio-club">Club S/ 13.90</span>
+            </div>
+            <a href="#" class="btn btn--rojo btn--completo">Agregar</a>
+          </article>
+
+          <article class="producto">
+            <div class="espacio-imagen">Imagen</div>
+            <span class="etiqueta etiqueta--amarillo">Para compartir</span>
+            <h3 class="producto__nombre">Pizza familiar</h3>
+            <p class="producto__descripcion">Pizza americana de 8 tajadas.</p>
+            <div class="producto__precios">
+              <span class="precio">S/ 39.90</span>
+              <span class="precio-club">Club S/ 34.90</span>
+            </div>
+            <a href="#" class="btn btn--rojo btn--completo">Agregar</a>
+          </article>
+
+          <article class="producto">
+            <div class="espacio-imagen">Imagen</div>
+            <span class="etiqueta etiqueta--naranja">Nuevo</span>
+            <h3 class="producto__nombre">Kebab mixto</h3>
+            <p class="producto__descripcion">Pollo y carne con vegetales y salsa de la casa.</p>
+            <div class="producto__precios">
+              <span class="precio">S/ 18.90</span>
+              <span class="precio-club">Club S/ 16.90</span>
+            </div>
+            <a href="#" class="btn btn--rojo btn--completo">Agregar</a>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CLUB PUNTO Y COMA ========== -->
+    <section class="seccion" id="club">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">ÚNETE AL CLUB</h2>
+        <p class="texto-centro">Regístrate gratis o suscríbete y ahorra en cada pedido.</p>
+
+        <div class="planes">
+          <div class="plan">
+            <h3 class="plan__nombre">Registrado</h3>
+            <p class="plan__precio">Gratis</p>
+            <ul class="plan__lista">
+              <li>✔ Compra online</li>
+              <li>✔ Promociones generales</li>
+              <li>✔ Historial de pedidos</li>
+              <li>✖ Delivery con costo</li>
+            </ul>
+            <a href="#" class="btn btn--borde btn--completo">Crear cuenta</a>
+          </div>
+
+          <div class="plan plan--destacado">
+            <span class="etiqueta etiqueta--amarillo">Recomendado</span>
+            <h3 class="plan__nombre">Club Punto y Coma</h3>
+            <p class="plan__precio">S/ 8.99 <span>/ mes</span></p>
+            <ul class="plan__lista">
+              <li>✔ Delivery gratis</li>
+              <li>✔ Precios exclusivos Club</li>
+              <li>✔ Promociones especiales</li>
+              <li>✔ Cancela cuando quieras</li>
+            </ul>
+            <a href="#" class="btn btn--amarillo btn--completo">Suscribirme</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== CÓMO FUNCIONA ========== -->
+    <section class="seccion seccion--amarilla">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">ASÍ DE FÁCIL</h2>
+        <div class="pasos">
+          <div class="paso">
+            <span class="paso__numero">01</span>
+            <h3 class="paso__titulo">Elige</h3>
+            <p>Arma tu pedido desde el menú.</p>
+          </div>
+          <div class="paso">
+            <span class="paso__numero">02</span>
+            <h3 class="paso__titulo">Paga</h3>
+            <p>Online, rápido y seguro.</p>
+          </div>
+          <div class="paso">
+            <span class="paso__numero">03</span>
+            <h3 class="paso__titulo">Recibe</h3>
+            <p>En máximo 25 minutos en tu puerta.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== COBERTURA ========== -->
+    <section class="seccion" id="cobertura">
+      <div class="contenedor">
+        <h2 class="titulo-seccion">DÓNDE ESTAMOS</h2>
+        <p class="texto-centro">Entrega en máximo 25 minutos dentro de la zona de cobertura de cada cocina.</p>
+        <div class="ciudades">
+          <div class="ciudad">
+            <h3 class="ciudad__nombre">AREQUIPA</h3>
+            <p>Distritos por definir</p>
+          </div>
+          <div class="ciudad">
+            <h3 class="ciudad__nombre">LIMA</h3>
+            <p>Distritos por definir</p>
+          </div>
+          <div class="ciudad">
+            <h3 class="ciudad__nombre">TRUJILLO</h3>
+            <p>Distritos por definir</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== AYUDA / PREGUNTAS FRECUENTES ========== -->
+    <section class="seccion seccion--clara" id="ayuda">
+      <div class="contenedor contenedor--angosto">
+        <h2 class="titulo-seccion">PREGUNTAS FRECUENTES</h2>
+
+        <details class="pregunta">
+          <summary>¿Necesito registrarme para pedir?</summary>
+          <p>Sí. El registro es gratis y te permite comprar y ver tu historial de pedidos.</p>
+        </details>
+        <details class="pregunta">
+          <summary>¿Qué incluye el Club Punto y Coma?</summary>
+          <p>Delivery gratis, precios exclusivos y promociones especiales por S/ 8.99 al mes.</p>
+        </details>
+        <details class="pregunta">
+          <summary>¿Puedo cancelar mi suscripción?</summary>
+          <p>Sí, en cualquier momento desde Mi cuenta. No hay permanencia mínima.</p>
+        </details>
+        <details class="pregunta">
+          <summary>¿Cuánto demora mi pedido?</summary>
+          <p>Máximo 25 minutos dentro de la zona de cobertura de tu ciudad.</p>
+        </details>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========== PIE DE PÁGINA ========== -->
+  <footer class="footer">
+    <div class="contenedor footer__fila">
+      <div>
+        <p class="marca marca--footer">PUNTO Y COMA</p>
+        <p class="footer__texto">Comida rápida con delivery en Arequipa, Lima y Trujillo.</p>
+      </div>
+      <div class="footer__enlaces">
+        <a href="#" class="footer__reclamaciones">📕 Libro de Reclamaciones</a>
+        <a href="#">Términos y condiciones</a>
+        <a href="#">Política de privacidad</a>
+      </div>
+    </div>
+    <p class="footer__copy">© 2026 Punto y Coma. Proyecto académico.</p>
+  </footer>
+
+  <!-- ========== BOTÓN FLOTANTE DE CHAT ========== -->
+  <button class="chat-flotante" aria-label="Abrir chat de soporte">💬</button>
+
+</body>
+</html>
